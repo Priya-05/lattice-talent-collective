@@ -1,49 +1,52 @@
 import type { ReactNode } from "react";
-
-import { LatticeGraphic } from "./LatticeGraphic";
-
 export function PageHero({
   eyebrow,
   title,
   text,
   actions,
+  image,
 }: {
   eyebrow?: string;
   title: string;
   text: string;
-  actions: ReactNode;
+  actions?: ReactNode;
+  image?: { url: string; alt: string };
 }) {
   return (
-    <div className="wrap grid items-center gap-10 py-12 md:grid-cols-[1.1fr_0.9fr] md:py-20">
-      <div>
-        {eyebrow && <p className="eyebrow mb-4">{eyebrow}</p>}
-        <h1 className="display-xl">{title}</h1>
-        <p className="mt-6 mb-8 max-w-[30em] text-xl text-muted-foreground">{text}</p>
-        <div className="flex flex-wrap gap-3.5">{actions}</div>
+    <section className={`page-hero ${image ? "photo-hero" : ""}`}>
+      {image && (
+        <>
+          <img src={image.url} alt={image.alt} className="hero-image" />
+          <div className="hero-scrim" />
+        </>
+      )}
+      <div className="wrap relative z-10 py-20 md:py-28">
+        {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
+        <h1 className="display-xl max-w-3xl">{title}</h1>
+        <p className="mt-6 max-w-xl text-lg opacity-80">{text}</p>
+        {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
       </div>
-      <LatticeGraphic className="mx-auto max-w-[360px] md:max-w-none" />
-    </div>
+    </section>
   );
 }
-
-export function InfoCard({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <div className="rounded-[14px] border border-border bg-card p-7">
-      <h3 className="mb-2.5 text-[1.35rem] font-bold">{title}</h3>
-      <div className="text-muted-foreground">{children}</div>
-    </div>
-  );
-}
-
 export function Steps({ items }: { items: Array<{ title: string; text: string }> }) {
   return (
-    <ol className="steps">
-      {items.map((s) => (
+    <ol className="process-grid">
+      {items.map((s, i) => (
         <li key={s.title}>
-          <h3 className="mb-1 text-xl font-bold">{s.title}</h3>
-          <p className="text-muted-foreground">{s.text}</p>
+          <span className="process-node">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{s.title}</h3>
+          {s.text && <p>{s.text}</p>}
         </li>
       ))}
     </ol>
+  );
+}
+export function InfoCard({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="border-t border-border py-6">
+      <h3 className="text-xl font-semibold">{title}</h3>
+      <div className="mt-3 text-muted-foreground">{children}</div>
+    </div>
   );
 }

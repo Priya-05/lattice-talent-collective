@@ -1,0 +1,12 @@
+CREATE TABLE public.contact_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), full_name text NOT NULL, company text NOT NULL, email text NOT NULL, phone text NOT NULL, interest text NOT NULL, message text NOT NULL, privacy_consent boolean NOT NULL, consent_version text NOT NULL DEFAULT '2026-12-01');
+GRANT ALL ON public.contact_submissions TO service_role;
+ALTER TABLE public.contact_submissions ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.candidate_submissions (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), full_name text NOT NULL, email text NOT NULL, phone text NOT NULL, location text NOT NULL, expertise text NOT NULL, resume_path text NOT NULL, resume_name text NOT NULL, privacy_consent boolean NOT NULL, consent_version text NOT NULL DEFAULT '2026-12-01');
+GRANT ALL ON public.candidate_submissions TO service_role;
+ALTER TABLE public.candidate_submissions ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.form_rate_limits (key text PRIMARY KEY, window_start timestamptz NOT NULL, attempts integer NOT NULL DEFAULT 1);
+GRANT ALL ON public.form_rate_limits TO service_role;
+ALTER TABLE public.form_rate_limits ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.consume_form_limit(limit_key text) RETURNS boolean LANGUAGE plpgsql SECURITY INVOKER SET search_path = public AS $$ DECLARE n integer; BEGIN INSERT INTO public.form_rate_limits(key, window_start, attempts) VALUES(limit_key, now(), 1) ON CONFLICT(key) DO UPDATE SET attempts = CASE WHEN form_rate_limits.window_start < now() - interval '1 hour' THEN 1 ELSE form_rate_limits.attempts + 1 END, window_start = CASE WHEN form_rate_limits.window_start < now() - interval '1 hour' THEN now() ELSE form_rate_limits.window_start END RETURNING attempts INTO n; RETURN n <= 5; END; $$;
+REVOKE EXECUTE ON FUNCTION public.consume_form_limit(text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.consume_form_limit(text) TO service_role;

@@ -81,16 +81,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lattice LLC | Talent and consulting" },
+      { title: "Lattice | Staffing Solutions & Engineering Services" },
       {
         name: "description",
-        content: "Lattice connects talented people with roles that matter and helps facilities run better.",
+        content:
+          "Connecting talent. Delivering solutions. Lattice provides specialized staffing solutions and engineering services.",
       },
       { name: "author", content: "Lattice LLC" },
-      { property: "og:title", content: "Lattice LLC | Talent and consulting" },
+      { property: "og:title", content: "Lattice | Staffing Solutions & Engineering Services" },
       {
         property: "og:description",
-        content: "Lattice connects talented people with roles that matter and helps facilities run better.",
+        content:
+          "Connecting talent. Delivering solutions. Lattice provides specialized staffing solutions and engineering services.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -100,7 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap",
       },
       {
         rel: "stylesheet",

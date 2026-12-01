@@ -1,24 +1,21 @@
 import type { ReactNode } from "react";
-
 export function CtaBand({
   title,
   text,
   action,
 }: {
   title: string;
-  text: string;
+  text?: string;
   action: ReactNode;
 }) {
   return (
-    <section className="py-20">
-      <div className="wrap">
-        <div className="flex flex-wrap items-center justify-between gap-8 rounded-[20px] border border-border bg-band bg-band-gradient px-7 py-10 text-band-foreground md:p-14">
-          <div>
-            <h2 className="display-lg max-w-[14em]">{title}</h2>
-            <p className="mt-3 max-w-[36em] opacity-85">{text}</p>
-          </div>
-          {action}
+    <section className="bg-secondary py-16 md:py-20">
+      <div className="wrap flex flex-wrap items-center justify-between gap-8">
+        <div>
+          <h2 className="display-lg max-w-3xl">{title}</h2>
+          {text && <p className="mt-4 text-muted-foreground">{text}</p>}
         </div>
+        {action}
       </div>
     </section>
   );

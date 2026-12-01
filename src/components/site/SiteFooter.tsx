@@ -1,57 +1,41 @@
 import { Link } from "@tanstack/react-router";
-
-import { CONTACT, NAV } from "@/lib/site";
+import { CONTACT, SLOGAN } from "@/lib/site";
 import { LatticeMark } from "./LatticeMark";
-
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
-      <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+    <footer className="site-footer relative">
+      <div className="footer-network" aria-hidden="true" />
+      <div className="wrap relative grid gap-10 py-16 md:grid-cols-[1.5fr_1fr_1fr_1.5fr]">
         <div>
-          <Link to="/" className="flex items-center gap-3 font-display text-xl font-extrabold">
-            <LatticeMark size={32} />
-            Lattice
+          <Link to="/" className="flex items-center gap-3 font-display text-3xl font-extrabold">
+            <LatticeMark size={38} />
+            LATTICE
           </Link>
-          <p className="mt-4 max-w-xs text-muted-foreground">
-            Talent and consulting that meet possibilities with purpose.
-          </p>
+          <p className="mt-5 max-w-56 text-sm text-band-muted">{SLOGAN}</p>
         </div>
         <div>
-          <p className="eyebrow">Explore</p>
-          <ul className="mt-4 space-y-2">
-            {NAV.map((item) => (
-              <li key={item.to}>
-                <Link to={item.to} className="text-muted-foreground hover:text-foreground">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link to="/contact" className="text-muted-foreground hover:text-foreground">
-                Contact
-              </Link>
-            </li>
-          </ul>
+          <h2 className="footer-heading">Expertise</h2>
+          <Link to="/staffing-solutions">Staffing Solutions</Link>
+          <Link to="/engineering-services">Engineering Services</Link>
         </div>
         <div>
-          <p className="eyebrow">Get in touch</p>
-          <ul className="mt-4 space-y-2">
-            <li>
-              <a href={`mailto:${CONTACT.general}`} className="text-muted-foreground hover:text-foreground">
-                {CONTACT.general}
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${CONTACT.careers}`} className="text-muted-foreground hover:text-foreground">
-                {CONTACT.careers}
-              </a>
-            </li>
-          </ul>
+          <h2 className="footer-heading">Company</h2>
+          <Link to="/who-we-are">Who We Are</Link>
+          <Link to="/opportunities">Opportunities</Link>
+        </div>
+        <div>
+          <h2 className="footer-heading">Connect</h2>
+          <Link to="/lets-connect">Let's Connect</Link>
+          <a href={`mailto:${CONTACT.general}`}>{CONTACT.general}</a>
+          <a href={`mailto:${CONTACT.careers}`}>{CONTACT.careers}</a>
         </div>
       </div>
-      <div className="wrap flex flex-wrap justify-between gap-4 border-t border-border py-6 text-sm text-muted-foreground">
-        <span>© {new Date().getFullYear()} Lattice LLC. All rights reserved.</span>
-        <span>Meeting possibilities with purpose.</span>
+      <div className="wrap relative flex flex-wrap justify-between gap-4 border-t border-band-border py-6 text-xs text-band-muted">
+        <span>© Lattice LLC. All rights reserved.</span>
+        <div className="flex gap-5">
+          <Link to="/privacy-policy">Privacy Policy</Link>
+          <Link to="/terms-of-use">Terms of Use</Link>
+        </div>
       </div>
     </footer>
   );

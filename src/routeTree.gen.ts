@@ -13,7 +13,16 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CareersRouteImport } from './routes/careers'
 import { Route as ConsultingRouteImport } from './routes/consulting'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EngineeringServicesRouteImport } from './routes/engineering-services'
+import { Route as LetsConnectRouteImport } from './routes/lets-connect'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as StaffingSolutionsRouteImport } from './routes/staffing-solutions'
 import { Route as TalentRouteImport } from './routes/talent'
+import { Route as TermsOfUseRouteImport } from './routes/terms-of-use'
+import { Route as WhoWeAreRouteImport } from './routes/who-we-are'
+import { Route as ApiPublicCandidateRouteImport } from './routes/api/public/candidate'
+import { Route as ApiPublicInquiryRouteImport } from './routes/api/public/inquiry'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,9 +44,54 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EngineeringServicesRoute = EngineeringServicesRouteImport.update({
+  id: '/engineering-services',
+  path: '/engineering-services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LetsConnectRoute = LetsConnectRouteImport.update({
+  id: '/lets-connect',
+  path: '/lets-connect',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffingSolutionsRoute = StaffingSolutionsRouteImport.update({
+  id: '/staffing-solutions',
+  path: '/staffing-solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalentRoute = TalentRouteImport.update({
   id: '/talent',
   path: '/talent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsOfUseRoute = TermsOfUseRouteImport.update({
+  id: '/terms-of-use',
+  path: '/terms-of-use',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhoWeAreRoute = WhoWeAreRouteImport.update({
+  id: '/who-we-are',
+  path: '/who-we-are',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicCandidateRoute = ApiPublicCandidateRouteImport.update({
+  id: '/api/public/candidate',
+  path: '/api/public/candidate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicInquiryRoute = ApiPublicInquiryRouteImport.update({
+  id: '/api/public/inquiry',
+  path: '/api/public/inquiry',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -46,14 +100,32 @@ export interface FileRoutesByFullPath {
   '/careers': typeof CareersRoute
   '/consulting': typeof ConsultingRoute
   '/contact': typeof ContactRoute
+  '/engineering-services': typeof EngineeringServicesRoute
+  '/lets-connect': typeof LetsConnectRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/staffing-solutions': typeof StaffingSolutionsRoute
   '/talent': typeof TalentRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/who-we-are': typeof WhoWeAreRoute
+  '/api/public/candidate': typeof ApiPublicCandidateRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/careers': typeof CareersRoute
   '/consulting': typeof ConsultingRoute
   '/contact': typeof ContactRoute
+  '/engineering-services': typeof EngineeringServicesRoute
+  '/lets-connect': typeof LetsConnectRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/staffing-solutions': typeof StaffingSolutionsRoute
   '/talent': typeof TalentRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/who-we-are': typeof WhoWeAreRoute
+  '/api/public/candidate': typeof ApiPublicCandidateRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -61,14 +133,66 @@ export interface FileRoutesById {
   '/careers': typeof CareersRoute
   '/consulting': typeof ConsultingRoute
   '/contact': typeof ContactRoute
+  '/engineering-services': typeof EngineeringServicesRoute
+  '/lets-connect': typeof LetsConnectRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/staffing-solutions': typeof StaffingSolutionsRoute
   '/talent': typeof TalentRoute
+  '/terms-of-use': typeof TermsOfUseRoute
+  '/who-we-are': typeof WhoWeAreRoute
+  '/api/public/candidate': typeof ApiPublicCandidateRoute
+  '/api/public/inquiry': typeof ApiPublicInquiryRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/careers' | '/consulting' | '/contact' | '/talent'
+  fullPaths:
+    | '/'
+    | '/careers'
+    | '/consulting'
+    | '/contact'
+    | '/engineering-services'
+    | '/lets-connect'
+    | '/opportunities'
+    | '/privacy-policy'
+    | '/staffing-solutions'
+    | '/talent'
+    | '/terms-of-use'
+    | '/who-we-are'
+    | '/api/public/candidate'
+    | '/api/public/inquiry'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/careers' | '/consulting' | '/contact' | '/talent'
-  id: '__root__' | '/' | '/careers' | '/consulting' | '/contact' | '/talent'
+  to:
+    | '/'
+    | '/careers'
+    | '/consulting'
+    | '/contact'
+    | '/engineering-services'
+    | '/lets-connect'
+    | '/opportunities'
+    | '/privacy-policy'
+    | '/staffing-solutions'
+    | '/talent'
+    | '/terms-of-use'
+    | '/who-we-are'
+    | '/api/public/candidate'
+    | '/api/public/inquiry'
+  id:
+    | '__root__'
+    | '/'
+    | '/careers'
+    | '/consulting'
+    | '/contact'
+    | '/engineering-services'
+    | '/lets-connect'
+    | '/opportunities'
+    | '/privacy-policy'
+    | '/staffing-solutions'
+    | '/talent'
+    | '/terms-of-use'
+    | '/who-we-are'
+    | '/api/public/candidate'
+    | '/api/public/inquiry'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,7 +200,16 @@ export interface RootRouteChildren {
   CareersRoute: typeof CareersRoute
   ConsultingRoute: typeof ConsultingRoute
   ContactRoute: typeof ContactRoute
+  EngineeringServicesRoute: typeof EngineeringServicesRoute
+  LetsConnectRoute: typeof LetsConnectRoute
+  OpportunitiesRoute: typeof OpportunitiesRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  StaffingSolutionsRoute: typeof StaffingSolutionsRoute
   TalentRoute: typeof TalentRoute
+  TermsOfUseRoute: typeof TermsOfUseRoute
+  WhoWeAreRoute: typeof WhoWeAreRoute
+  ApiPublicCandidateRoute: typeof ApiPublicCandidateRoute
+  ApiPublicInquiryRoute: typeof ApiPublicInquiryRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -109,11 +242,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/engineering-services': {
+      id: '/engineering-services'
+      path: '/engineering-services'
+      fullPath: '/engineering-services'
+      preLoaderRoute: typeof EngineeringServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lets-connect': {
+      id: '/lets-connect'
+      path: '/lets-connect'
+      fullPath: '/lets-connect'
+      preLoaderRoute: typeof LetsConnectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staffing-solutions': {
+      id: '/staffing-solutions'
+      path: '/staffing-solutions'
+      fullPath: '/staffing-solutions'
+      preLoaderRoute: typeof StaffingSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talent': {
       id: '/talent'
       path: '/talent'
       fullPath: '/talent'
       preLoaderRoute: typeof TalentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-of-use': {
+      id: '/terms-of-use'
+      path: '/terms-of-use'
+      fullPath: '/terms-of-use'
+      preLoaderRoute: typeof TermsOfUseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/who-we-are': {
+      id: '/who-we-are'
+      path: '/who-we-are'
+      fullPath: '/who-we-are'
+      preLoaderRoute: typeof WhoWeAreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/candidate': {
+      id: '/api/public/candidate'
+      path: '/api/public/candidate'
+      fullPath: '/api/public/candidate'
+      preLoaderRoute: typeof ApiPublicCandidateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/inquiry': {
+      id: '/api/public/inquiry'
+      path: '/api/public/inquiry'
+      fullPath: '/api/public/inquiry'
+      preLoaderRoute: typeof ApiPublicInquiryRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -124,7 +320,16 @@ const rootRouteChildren: RootRouteChildren = {
   CareersRoute: CareersRoute,
   ConsultingRoute: ConsultingRoute,
   ContactRoute: ContactRoute,
+  EngineeringServicesRoute: EngineeringServicesRoute,
+  LetsConnectRoute: LetsConnectRoute,
+  OpportunitiesRoute: OpportunitiesRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  StaffingSolutionsRoute: StaffingSolutionsRoute,
   TalentRoute: TalentRoute,
+  TermsOfUseRoute: TermsOfUseRoute,
+  WhoWeAreRoute: WhoWeAreRoute,
+  ApiPublicCandidateRoute: ApiPublicCandidateRoute,
+  ApiPublicInquiryRoute: ApiPublicInquiryRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

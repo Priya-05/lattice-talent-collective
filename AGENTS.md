@@ -31,8 +31,12 @@ use the editor.
 
 ## Project rules
 
-- Shared site chrome (header, footer, CTA band, hero, steps) lives in `src/components/site/` and wraps every page from `src/routes/__root.tsx`; pages compose these instead of re-styling. Why: one consistent look across pages.
-- Contact emails and nav links live in `src/lib/site.ts`; the contact form builds a mailto link in `src/lib/contact.ts` (tested in `contact.test.ts`). Why: the site has no backend, so the visitor's email app sends the message.
-- Vite optimizeDeps.include in vite.config.ts pre-bundles UI deps; add new Radix/UI packages there. Why: mid-session re-optimization loads two React copies and blanks the preview.
-- Service lists (talent + consulting) live in `src/lib/services.ts` and feed the top-menu dropdowns, the Home services section and the Talent/Consulting pages; each service `id` is the anchor on its page. Why: menus and pages never drift apart.
-- Phones get a tab strip in the header, never a hamburger menu (`src/test/site-header.test.tsx` locks this); the sticky header height is the `--header-h` variable in `src/styles.css`, and sticky sub-navs plus section scroll margins read it. Why: the header is two rows on phones, one on desktop.
+- Shared headers, footers, heroes and CTA bands live in `src/components/site/` and the root wraps the page outlet. Why: maintain one consistent site shell.
+- Contacts and primary links live in `src/lib/site.ts`; service capabilities live in `src/lib/services.ts`. Why: content stays editable and consistent across pages.
+- Public forms use dedicated `/api/public/inquiry` and `/api/public/candidate` server routes with shared Zod validation, origin checks, bounded payloads, honeypots and durable rate limits before privileged writes. Why: anonymous visitors can submit without gaining read access.
+- Submission tables and the resume bucket remain private with no visitor read policies; resume bytes are checked before upload. Why: personal candidate data must never be public.
+- Browser-only Three.js is lazily loaded behind ClientOnly; one scroll-driven scene uses semantic CSS color tokens and cleans up its resources. Why: preserve SSR compatibility and page performance.
+- Keep old published URLs as permanent redirects to the new content pages. Why: previously shared links continue working.
+- Pre-bundle newly used UI dependencies in Vite optimizeDeps.include. Why: prevent duplicate React during mid-session optimization.
+- Forms display success only after storage succeeds; owner email notification calls require a verified sending domain and a proven send. Why: never claim undelivered notifications.
+- Legal page content is an editable draft and must not invent retention periods or commercial guarantees. Why: business/legal approval remains with the owner.
