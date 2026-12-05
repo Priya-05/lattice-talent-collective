@@ -1,0 +1,4 @@
+name = "lattice-forms"
+main = "lattice-forms-worker.js"
+compatibility_date = "2024-11-01"
+# Secret (not stored here): npx wrangler secret put RESEND_API_KEY
